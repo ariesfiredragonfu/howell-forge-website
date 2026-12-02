@@ -759,6 +759,8 @@
         const PLAYBOOK_CHECKOUT_URL = "https://payhip.com/b/drRaG";
         const MASTER_PLAYBOOK_CHECKOUT_URL = "https://payhip.com/b/9hEAw";
         const FREE_SAMPLE_URL = "https://payhip.com/b/EPIeH";
+        const CURSOR_SHIPPING_KIT_URL = "https://payhip.com/b/pUTeg";
+        const CNC_TOOLKIT_URL = "https://payhip.com/b/yUsnc";
         const getToken = () => localStorage.getItem('hf_token');
         const getUser  = () => { try { return JSON.parse(localStorage.getItem('hf_user') || 'null'); } catch { return null; } };
         const saveAuth = (token, user) => { localStorage.setItem('hf_token', token); localStorage.setItem('hf_user', JSON.stringify(user)); };
@@ -1202,6 +1204,29 @@
                                         {' '}<a href="/forge-lens/" style={{color:'#4d9fff',fontSize:'0.9rem'}}>Details</a>
                                     </div>
                                     <div className="home-product-card">
+                                        <h3>Cursor Shipping Kit</h3>
+                                        <p className="price">$9 one-time</p>
+                                        <ul>
+                                            <li>Handoff cards, AGENTS.md, and PR rules that keep agents off main</li>
+                                            <li>A checker for incomplete handoff cards</li>
+                                            <li>Docs and templates for Cursor and any agent that reads AGENTS.md</li>
+                                            <li>Companion to Chapter 12 of the Master Playbook</li>
+                                        </ul>
+                                        <a href={CURSOR_SHIPPING_KIT_URL} className="card-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(CURSOR_SHIPPING_KIT_URL,'_blank'));}}>Buy the Cursor Shipping Kit, $9</a>
+                                        {' '}<a href="/playbooks/#cursor-shipping-kit" style={{color:'#4d9fff',fontSize:'0.9rem'}}>Details</a>
+                                    </div>
+                                    <div className="home-product-card">
+                                        <h3>Small-Shop CNC Toolkit</h3>
+                                        <p className="price">$19 one-time</p>
+                                        <ul>
+                                            <li>G-code preflight check and stutter finder for Windows control PCs</li>
+                                            <li>Standard G-code; tested on CutControl (Langmuir MR-1)</li>
+                                            <li>The tools only read files and write logs. They do not control the machine.</li>
+                                        </ul>
+                                        <a href={CNC_TOOLKIT_URL} className="card-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(CNC_TOOLKIT_URL,'_blank'));}}>Buy the Small-Shop CNC Toolkit, $19</a>
+                                        {' '}<a href="/playbooks/#cnc-toolkit" style={{color:'#4d9fff',fontSize:'0.9rem'}}>Details</a>
+                                    </div>
+                                    <div className="home-product-card">
                                         <h3>Health App (GroundChiFlow)</h3>
                                         <p className="price">$9.99/mo</p>
                                         <ul>
@@ -1253,6 +1278,20 @@
                                     <div className="playbook-actions">
                                         <a href={FREE_SAMPLE_URL} className="playbook-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(FREE_SAMPLE_URL,'_blank'));}}>Get the free sample</a>
                                         <a href={MASTER_PLAYBOOK_CHECKOUT_URL} className="playbook-cta outline" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(MASTER_PLAYBOOK_CHECKOUT_URL,'_blank'));}}>Get the Master Playbook, $79</a>
+                                    </div>
+                                </div>
+                                <div className="playbook-wide scroll-reveal glow-visible">
+                                    <h3 className="typography-pulse-trigger">Cursor Shipping Kit</h3>
+                                    <p className="playbook-lede">Handoff cards, AGENTS.md, and PR rules that keep AI agents off main. Docs and templates only. The full kit is <strong style={{color:'#e8e8ec'}}>$9</strong> one-time, checkout on Payhip. Companion to Chapter 12 of the Master Playbook. <a href="/playbooks/#cursor-shipping-kit" style={{color:'#4d9fff'}}>Read the Playbooks page</a>.</p>
+                                    <div className="playbook-actions">
+                                        <a href={CURSOR_SHIPPING_KIT_URL} className="playbook-cta brutal-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(CURSOR_SHIPPING_KIT_URL,'_blank'));}}>Buy the Cursor Shipping Kit, $9</a>
+                                    </div>
+                                </div>
+                                <div className="playbook-wide scroll-reveal glow-visible">
+                                    <h3 className="typography-pulse-trigger">Small-Shop CNC Toolkit</h3>
+                                    <p className="playbook-lede">A G-code preflight check and stutter finder for Windows control PCs. Standard G-code; tested on CutControl (Langmuir MR-1). The tools only read files and write logs. They do not control the machine. <strong style={{color:'#e8e8ec'}}>$19</strong> one-time, checkout on Payhip. <a href="/playbooks/#cnc-toolkit" style={{color:'#4d9fff'}}>Read the Playbooks page</a>.</p>
+                                    <div className="playbook-actions">
+                                        <a href={CNC_TOOLKIT_URL} className="playbook-cta brutal-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(CNC_TOOLKIT_URL,'_blank'));}}>Buy the Small-Shop CNC Toolkit, $19</a>
                                     </div>
                                 </div>
                                 <div className="value-callout scroll-reveal glow-visible">
