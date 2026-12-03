@@ -97,7 +97,7 @@
             return 'Agent Forge is a Python agent crew with Eliza-style memory — in active development at Howell Forge. Public sales are paused until we can deliver what we describe. Status: /agent-forge/. For read-only study templates, see Forge Lens at /forge-lens/.';
 
         if (/what is|what\'s|howell forge|who are you|tell me about/.test(lower))
-            return 'Howell Forge combines Fusion 360 part modeling with Agent Forge (ops agents in development), GroundChiFlow (wellness app), optional QAH (soft secondary), and Forge Lens (read-only Web3 agent kit, checkout coming soon). Built by makers, for makers.';
+            return 'Howell Forge combines part modeling (STEP and STL files, 3-axis CNC-ready) with Agent Forge (ops agents in development), GroundChiFlow (wellness app), optional QAH (soft secondary), and Forge Lens (read-only Web3 agent kit, checkout coming soon). Built by makers, for makers.';
 
         if (/stripe|payment|pay|buy|purchase|checkout|card/.test(lower))
             return 'Stripe checkout is live for GroundChiFlow and QAH (secondary). Agent Forge checkout is paused. Forge Lens checkout is coming soon. For metal parts we also accept USDC on Base — see Pay with USDC on the home page.';
