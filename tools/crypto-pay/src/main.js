@@ -5,7 +5,7 @@ import {
   isMobileDevice,
   getDeeplinkToPhantom,
 } from "@phantom/browser-sdk";
-import { VersionedTransaction } from "@solana/web3.js";
+import { Connection, VersionedTransaction } from "@solana/web3.js";
 import QRCode from "qrcode";
 
 const metaApi = document.querySelector('meta[name="crypto-pay-api"]');
@@ -171,7 +171,10 @@ function friendlyApi(err) {
 function friendlyPhantom(err) {
   const m = (err && (err.message || err.toString())) || "";
   if (/reject|denied|cancel/i.test(m)) return "You declined the request in Phantom.";
-  if (/blockhash|network|cluster/i.test(m)) {
+  if (/blockhash not found|blockhash expired|block height exceeded/i.test(m)) {
+    return "The payment expired before it was sent (the confirm popup was open too long). Click Pay with Phantom again and confirm right away.";
+  }
+  if (/network|cluster|wrong chain/i.test(m)) {
     return "Switch Phantom to Devnet: Settings → Developer Settings → Testnet Mode.";
   }
   return m || "Phantom error.";
@@ -334,16 +337,44 @@ async function connectPhantom() {
   }
 }
 
+function toSignedBytes(signed) {
+  if (!signed) throw new Error("Phantom did not return a signed transaction.");
+  if (signed instanceof Uint8Array) return signed;
+  if (signed instanceof ArrayBuffer) return new Uint8Array(signed);
+  if (typeof signed.serialize === "function") return signed.serialize();
+  if (signed.transaction) return toSignedBytes(signed.transaction);
+  if (typeof signed === "string") {
+    const b64 = signed.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = "=".repeat((4 - (b64.length % 4)) % 4);
+    return Uint8Array.from(atob(b64 + pad), (c) => c.charCodeAt(0));
+  }
+  throw new Error("Unexpected signed transaction format from Phantom.");
+}
+
 async function payWithPhantom() {
   if (!order || !payer) return;
   try {
     showStatus("Opening Phantom…", "info");
+    const client = initSdk();
+    try {
+      if (typeof client.solana.switchNetwork === "function") {
+        await client.solana.switchNetwork("devnet");
+      }
+    } catch (_) {
+      /* injected wallets use Testnet Mode instead */
+    }
+    // Fresh blockhash at click time; confirm immediately — Solana blockhashes last ~60–90s.
     const { transaction, message } = await apiPost(`/orders/${order.orderId}/tx`, { account: payer });
     const raw = Uint8Array.from(atob(transaction), (c) => c.charCodeAt(0));
     const tx = VersionedTransaction.deserialize(raw);
-    const client = initSdk();
-    const { signature } = await client.solana.signAndSendTransaction(tx);
-    showStatus(`Transaction sent: ${shortenAddress(signature)}`, "info");
+    // Sign in Phantom, then broadcast ourselves on devnet so a mainnet send cannot swallow the tx.
+    const signed = await client.solana.signTransaction(tx);
+    const connection = new Connection("https://api.devnet.solana.com", "confirmed");
+    const signature = await connection.sendRawTransaction(toSignedBytes(signed), {
+      skipPreflight: false,
+      preflightCommitment: "confirmed",
+    });
+    showStatus(`Transaction sent: ${shortenAddress(signature)}`, "sent");
     if (message) console.info(message);
   } catch (e) {
     if (e && (e.error || e._httpStatus)) {
@@ -374,10 +405,16 @@ async function pollOrder() {
   if (!order?.orderId) return;
   try {
     const s = await apiGet(`/orders/${order.orderId}`);
+    const kind = els.statusLive?.dataset.kind;
+    // Keep send errors / "Transaction sent" visible while the order is still pending.
+    if (s.status === "pending" && (kind === "error" || kind === "sent")) {
+      schedulePoll();
+      return;
+    }
     handleOrderStatus(s);
     if (!TERMINAL_ORDER_STATUSES.includes(s.status)) schedulePoll();
   } catch (e) {
-    showStatus(friendlyApi(e), "error");
+    if (els.statusLive?.dataset.kind !== "error") showStatus(friendlyApi(e), "error");
     schedulePoll();
   }
 }
