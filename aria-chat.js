@@ -81,9 +81,6 @@
         if (/\bforge lens\b|forgelens|web3 agent kit/.test(lower))
             return 'Forge Lens is a read-only Web3 agent kit (local fork, ElizaOS templates). Example agents are hard-coded to refuse moving funds. The Forge Lens Playbook ($29) is live on Payhip: https://payhip.com/b/drRaG. See /forge-lens/ for details. Agent Forge ops crew is in development; see /agent-forge/ for status.';
 
-        if (/\bquantum agent health\b|\bqah\b|reforge|rehab planning agent|pennylane.*rehab|rehab.*pennylane/.test(lower))
-            return 'Quantum Agent Health (QAH) is a soft, secondary offer: clinic-adjacent rehab planning, GroundChiFlow handoff export, and simulator-first quantum-informed risk (PennyLane). Founding: $25/mo or $250/yr via ?page=qah or qah.html. Not FDA clearance; not a quantum-enabled-agents claim.';
-
         if (/price|pricing|cost|how much|497|1497|97\/?mo|monthly|one-?time|playbook|39|297|29|\b25\b|\b250\b|9\.99|79\.99/.test(lower))
             return 'Pricing on the site: The Playbook $29 one-time on the home Products page (Payhip checkout). GroundChiFlow $9.99/mo or $79.99/yr (Stripe). QAH founding $25/mo or $250/yr. The Forge Lens Playbook $29 is live on Payhip (https://payhip.com/b/drRaG). Agent Forge sales are paused — no checkout until the product is ready. Metal parts: quote via contact or USDC on Base on the home page.';
 
@@ -106,10 +103,10 @@
             return 'We accept USDC on the Base network for metal parts. Send to the address shown on the home page. Only USDC on Base — other tokens or networks may result in loss of funds.';
 
         if (/^(hi|hello|hey|howdy|yo)\s*!?$|^hi there|good (morning|afternoon|evening)/.test(lower))
-            return "Hi! I'm ARIA. I can help with metal parts, Agent Forge, Forge Lens, GroundChiFlow, QAH, pricing, or quotes. What would you like to know?";
+            return "Hi! I'm ARIA. I can help with metal parts, Agent Forge, Forge Lens, GroundChiFlow, pricing, or quotes. What would you like to know?";
 
         if (/help|what can you|what do you|options?|assist/.test(lower))
-            return "I can answer about: Agent Forge (in development), Forge Lens Web3 kit, Quantum Agent Health / QAH ($25/mo founding), GroundChiFlow, metal parts, quotes, Stripe/USDC, and contact.";
+            return "I can answer about: Agent Forge (in development), Forge Lens Web3 kit, GroundChiFlow, metal parts, quotes, Stripe/USDC, and contact.";
 
         return "I'm ARIA. Try asking: \"What is Agent Forge?\" \"Forge Lens pricing?\" \"GroundChiFlow cost?\" or \"How do I get a quote for a part?\"";
     }
