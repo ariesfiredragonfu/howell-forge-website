@@ -79,13 +79,13 @@
         var lower = text.toLowerCase().trim();
 
         if (/\bforge lens\b|forgelens|web3 agent kit/.test(lower))
-            return 'Forge Lens is a read-only Web3 agent kit (local fork, ElizaOS templates). Example agents are hard-coded to refuse moving funds. Planned pricing: Lite free, Playbook $29, assisted setup $297. Stripe checkout is coming soon — see /forge-lens/ for details. Agent Forge ops crew is in development; see /agent-forge/ for status.';
+            return 'Forge Lens is a read-only Web3 agent kit (local fork, ElizaOS templates). Example agents are hard-coded to refuse moving funds. The Forge Lens Playbook ($29) is live on Payhip: https://payhip.com/b/drRaG. See /forge-lens/ for details. Agent Forge ops crew is in development; see /agent-forge/ for status.';
 
         if (/\bquantum agent health\b|\bqah\b|reforge|rehab planning agent|pennylane.*rehab|rehab.*pennylane/.test(lower))
             return 'Quantum Agent Health (QAH) is a soft, secondary offer: clinic-adjacent rehab planning, GroundChiFlow handoff export, and simulator-first quantum-informed risk (PennyLane). Founding: $25/mo or $250/yr via ?page=qah or qah.html. Not FDA clearance; not a quantum-enabled-agents claim.';
 
         if (/price|pricing|cost|how much|497|1497|97\/?mo|monthly|one-?time|playbook|39|297|29|\b25\b|\b250\b|9\.99|79\.99/.test(lower))
-            return 'Pricing on the site: The Playbook $29 one-time on the home Products page (Payhip checkout). GroundChiFlow $9.99/mo or $79.99/yr (Stripe). QAH founding $25/mo or $250/yr. Forge Lens (coming soon): Lite free, Playbook tier $29, assisted setup $297. Agent Forge sales are paused — no checkout until the product is ready. Metal parts: quote via contact or USDC on Base on the home page.';
+            return 'Pricing on the site: The Playbook $29 one-time on the home Products page (Payhip checkout). GroundChiFlow $9.99/mo or $79.99/yr (Stripe). QAH founding $25/mo or $250/yr. The Forge Lens Playbook $29 is live on Payhip (https://payhip.com/b/drRaG). Agent Forge sales are paused — no checkout until the product is ready. Metal parts: quote via contact or USDC on Base on the home page.';
 
         if (/quote|metal|part|cnc|machining|fabricat|order|prototype|custom part/.test(lower))
             return "For metal parts or CNC modeling: use the contact page or the quote section on the home page. Include material, dimensions, quantity, tolerances, and timeline. We'll reply within one business day.";
@@ -97,10 +97,10 @@
             return 'Agent Forge is a Python agent crew with Eliza-style memory — in active development at Howell Forge. Public sales are paused until we can deliver what we describe. Status: /agent-forge/. For read-only study templates, see Forge Lens at /forge-lens/.';
 
         if (/what is|what\'s|howell forge|who are you|tell me about/.test(lower))
-            return 'Howell Forge combines part modeling (STEP and STL files, 3-axis CNC-ready) with Agent Forge (ops agents in development), GroundChiFlow (wellness app), optional QAH (soft secondary), and Forge Lens (read-only Web3 agent kit, checkout coming soon). Built by makers, for makers.';
+            return 'Howell Forge combines part modeling (STEP and STL files, 3-axis CNC-ready) with Agent Forge (ops agents in development), GroundChiFlow (wellness app), optional QAH (soft secondary), and Forge Lens (read-only Web3 agent kit; the Playbook is live on Payhip: https://payhip.com/b/drRaG). Built by makers, for makers.';
 
         if (/stripe|payment|pay|buy|purchase|checkout|card/.test(lower))
-            return 'Stripe checkout is live for GroundChiFlow and QAH (secondary). Agent Forge checkout is paused. Forge Lens checkout is coming soon. For metal parts we also accept USDC on Base — see Pay with USDC on the home page.';
+            return 'Stripe checkout is live for GroundChiFlow and QAH (secondary). Agent Forge checkout is paused. The Forge Lens Playbook is live on Payhip: https://payhip.com/b/drRaG. For metal parts we also accept USDC on Base — see Pay with USDC on the home page.';
 
         if (/usdc|crypto|base|wallet|0x/.test(lower))
             return 'We accept USDC on the Base network for metal parts. Send to the address shown on the home page. Only USDC on Base — other tokens or networks may result in loss of funds.';
