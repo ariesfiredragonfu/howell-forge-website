@@ -1,6 +1,6 @@
 # Final Copy Library (Compliance-First)
 
-> **Staging only — not public.** The `ai-ecosystem/` tree is disallowed in `robots.txt`. Do not link draft packages or prices from production pages. Public products: Agent Forge, Forge Lens, GroundChiFlow, QAH (secondary), Fusion 360 portfolio.
+> **Staging only — not public.** The `ai-ecosystem/` tree is disallowed in `robots.txt`. Do not link draft packages or prices from production pages. Public products: Agent Forge, Forge Lens, GroundChiFlow, QAH (secondary), parts portfolio.
 
 Use this library for staging copy where claims must stay factual, conservative, and verifiable.
 
