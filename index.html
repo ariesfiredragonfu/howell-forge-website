@@ -966,6 +966,13 @@
 
             React.useEffect(() => { setExpandedAgent(null); }, [page]);
 
+            // The static #site-overview narrative is about metal fab / AI ops; keep it in the HTML for
+            // crawlers but don't show it under the GroundChiFlow health pitch.
+            React.useEffect(() => {
+                const overview = document.getElementById('site-overview');
+                if (overview) overview.hidden = page === 'groundchiflow';
+            }, [page]);
+
             React.useEffect(() => {
                 if (page !== 'home') return;
                 const img = document.getElementById('hero-parallax-img');
@@ -1233,8 +1240,8 @@
                                         <ul>
                                             <li>Breathwork &amp; nervous system regulation</li>
                                             <li>Tai chi &amp; rehab routines</li>
-                                            <li>Gut health &amp; nutrition tracking</li>
-                                            <li>Longevity &amp; blood work insights</li>
+                                            <li>Daily gut log &amp; 7-day meal plan</li>
+                                            <li>Longevity routines &amp; blood work log</li>
                                             <li>Use in browser — no app store needed</li>
                                         </ul>
                                         <a href="https://buy.stripe.com/3cIbIUf7Xbmq5Gw1TS7Zu03" className="card-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open('https://buy.stripe.com/3cIbIUf7Xbmq5Gw1TS7Zu03','_blank'));}}>Subscribe — $9.99/mo</a>
@@ -1412,7 +1419,7 @@
                                 </div>
                                 <div className="testimonials-placeholder scroll-reveal glow-visible" style={{maxWidth:'640px',marginLeft:'auto',marginRight:'auto'}}>
                                     <h3>Founder story</h3>
-                                    <p className="testimonial-quote">Built a Health App that helped me rehab from injury and stay strong enough to work daily. AI tracks wellness + finances in one place.</p>
+                                    <p className="testimonial-quote">Built a Health App that helped me rehab from injury and stay strong enough to work daily.</p>
                                     <p className="testimonial-attribution">Beta open: $9.99/mo via Stripe. <a href="https://howell-forge.com" style={{color:'#4d9fff'}}>howell-forge.com</a> · #HealthTech #AI #Wellness</p>
                                 </div>
                                 <div className="pricing-grid scroll-reveal glow-visible">
@@ -1424,8 +1431,8 @@
                                             <li>Full app access — all routines and tools</li>
                                             <li>Breathwork & nervous system regulation</li>
                                             <li>Tai chi & rehab routines</li>
-                                            <li>Gut health & nutrition tracking</li>
-                                            <li>Longevity & blood work insights</li>
+                                            <li>Daily gut log & 7-day meal plan</li>
+                                            <li>Longevity routines & blood work log</li>
                                             <li>Use in browser — no app store needed</li>
                                         </ul>
                                         <a href="https://howell-forge.com/gcf/" target="_blank" rel="noopener" className="buy-btn primary" style={{marginBottom:'0.5rem'}}>Open GroundChiFlow App</a>
