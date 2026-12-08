@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Stop a Coding Agent from Pushing to Main | Howell Forge</title>
+  <meta name="description" content="A practical guide for Cursor and other AI coding agents: one-job handoff cards, an AGENTS.md rule, a PR-only workflow, GitHub branch protection, and a 2-minute test that proves main is locked.">
+  <link rel="canonical" href="https://howell-forge.com/guides/stop-agent-pushing-to-main/">
+  <meta property="og:title" content="How to Stop a Coding Agent from Pushing to Main">
+  <meta property="og:description" content="Handoff cards, an AGENTS.md rule, PR-only shipping, GitHub branch protection, and a quick test that proves it works. For Cursor and any AI coding agent.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://howell-forge.com/guides/stop-agent-pushing-to-main/">
+  <meta property="og:image" content="https://howell-forge.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Stop a Coding Agent from Pushing to Main">
+  <meta name="twitter:description" content="Handoff cards, an AGENTS.md rule, PR-only shipping, branch protection, and a test that proves it works.">
+  <meta name="twitter:image" content="https://howell-forge.com/og-image.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="stylesheet" href="/static/services.css">
+  <style>
+    .guide { max-width: 46rem; }
+    .guide p, .guide li { line-height: 1.6; }
+    .guide ul.steps li { margin-bottom: 8px; color: #ccc; }
+    .guide pre {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(160, 160, 178, 0.25);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .guide code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; }
+    .guide p code, .guide li code { background: rgba(0, 0, 0, 0.35); padding: 1px 5px; border-radius: 4px; }
+    .guide .callout { border-left: 3px solid #0052ff; padding: 4px 0 4px 14px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <h1>Howell Forge</h1>
+    <p class="site-tagline">Metal parts &amp; AI business tools</p>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/agent-forge/">AI Forge</a>
+      <a href="/?page=groundchiflow">GroundChiFlow</a>
+      <a href="/forge-lens/">Forge Lens</a>
+      <a href="/playbooks/">Playbooks</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/local/">Local Services</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <article class="guide">
+    <div class="hero">
+      <p class="eyebrow">Guide · Cursor and AI coding agents</p>
+      <h2>How to stop a coding agent from pushing to main</h2>
+      <p class="sub">Telling an agent "don't push to main" is a request. Branch protection is a wall. You want both: clear instructions so the agent does the right thing, and a GitHub rule that refuses the push when it doesn't. This is the setup I use with Cursor and other agents on a small solo shop's repos. It takes about 15 minutes.</p>
+    </div>
+
+    <section aria-labelledby="short-heading">
+      <h2 id="short-heading">The short version</h2>
+      <ol class="steps">
+        <li><strong>Scope the job.</strong> Every agent session starts from a one-job handoff card: one owner, one goal, a "done when" list you can check, and a "do not" list.</li>
+        <li><strong>Write the rule down.</strong> Put "never push or merge to main; work on a topic branch; open a PR" in <code>AGENTS.md</code> and in a Cursor project rule.</li>
+        <li><strong>Ship through PRs only.</strong> One card, one branch, one pull request. A human merges.</li>
+        <li><strong>Enforce it on GitHub.</strong> A branch ruleset on <code>main</code>: require a pull request, block force pushes, restrict deletions.</li>
+        <li><strong>Prove it.</strong> Try to push an empty commit straight to <code>main</code>. GitHub should refuse it.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="card-heading">
+      <h2 id="card-heading">1. Start every session from a one-job handoff card</h2>
+      <p>Most "the agent pushed to main" stories start earlier, with a vague prompt like "clean up the footer and ship it." The agent has to guess what done means, so it guesses, and "ship it" sounds a lot like "push."</p>
+      <p>A handoff card is a short file you write before the session. It has four parts that matter:</p>
+      <ul class="steps">
+        <li><strong>One owner.</strong> The single agent doing the job. Two owners means nobody owns it.</li>
+        <li><strong>One goal.</strong> A single sentence describing the end state, not a list of chores.</li>
+        <li><strong>Done when.</strong> Things you can observe: a test that passes, a page that shows a message at 375px wide, a PR that exists. Never "looks good" or "works."</li>
+        <li><strong>Do not.</strong> The fences. "Push or merge to main" goes on every card, plus whatever is risky for this job.</li>
+      </ul>
+      <p>Here is a small example:</p>
+<pre><code>owner: cursor
+priority: today
+goal: The footer "Contact" link opens /contact/ instead of a 404.
+done when:
+  - Clicking Contact in the footer on the home page loads /contact/ in local preview
+  - No other files change (git diff main --stat shows only the footer file)
+  - A PR is open from a cursor/ branch with a screenshot of the working link
+do not:
+  - Push or merge to main
+  - Change the header nav or any other page
+  - Add a dependency
+files:
+  - partials/footer.html</code></pre>
+      <p>Paste the card into the agent chat (or attach the file) and say: "Do this handoff card. Follow AGENTS.md." Because "open a PR" is a done-when line and "push to main" is a do-not line, the safe path is also the path to finishing.</p>
+      <p class="callout muted">Check the card before you hand it over. The usual mistakes: two owners, done-when lines that can't be observed ("works," "ready," "looks good"), an empty do-not list, and input files that don't exist. Catching those takes a minute and saves a confused session.</p>
+    </section>
+
+    <section aria-labelledby="agents-heading">
+      <h2 id="agents-heading">2. Put the rule in AGENTS.md and a Cursor project rule</h2>
+      <p><code>AGENTS.md</code> in the root of your repo is a plain Markdown file that many coding agents read at the start of a session. Cursor also supports project rules in <code>.cursor/rules/</code>, which you can mark to always apply. Put the same short rule in both so it doesn't depend on which tool you open:</p>
+<pre><code>## Branches and PRs
+- Work only on a topic branch: cursor/&lt;topic&gt; (or &lt;toolname&gt;/&lt;topic&gt;).
+- Never push, merge, rebase or force-push main. A human merges.
+- One card = one branch = one PR. Open it as a draft until every
+  "done when" line is true.
+- Paste evidence in the PR (test output, screenshots). Don't just say it passed.
+
+## Hard stops (ask in chat instead)
+- No secrets in code, commits, logs or PR text.
+- Don't skip, delete or weaken tests to make a build pass.</code></pre>
+      <p>Keep it short. A long rules file gets skimmed by agents the same way it gets skimmed by people. Add your real build, test and preview commands so the agent can produce evidence instead of claims.</p>
+    </section>
+
+    <section aria-labelledby="pr-heading">
+      <h2 id="pr-heading">3. Use a PR-only workflow</h2>
+      <p>The loop is the same every time:</p>
+      <ol class="steps">
+        <li>Card written and checked.</li>
+        <li>Agent creates a topic branch, for example <code>cursor/footer-contact-link</code>.</li>
+        <li>Agent makes the change and runs the local preview and tests.</li>
+        <li>Agent opens a pull request with evidence for each done-when line.</li>
+        <li>You review the diff and the evidence. You merge, or you send it back.</li>
+        <li>You check the live result after it deploys.</li>
+      </ol>
+      <p>Name branches by who made them: <code>cursor/&lt;topic&gt;</code> for Cursor, <code>claude/&lt;topic&gt;</code> or <code>grok/&lt;topic&gt;</code> for other agents, your own name for yours. When something goes wrong later, the branch name tells you where it came from. In GitHub, Settings → General → <strong>Automatically delete head branches</strong> keeps old branches from piling up.</p>
+      <p>A pull request template with a short reviewer checklist (no secrets, test mode only, no skipped tests, honest copy) makes step 5 fast. You're reading a list, not rediscovering what to look for.</p>
+    </section>
+
+    <section aria-labelledby="protect-heading">
+      <h2 id="protect-heading">4. Turn on GitHub branch protection</h2>
+      <p>Everything above asks nicely. This step makes GitHub refuse a direct push to <code>main</code>, from an agent or from you on a tired day.</p>
+      <h3>First: limit what the agent can reach</h3>
+      <p>When you connect Cursor or any other agent's GitHub app, choose <strong>Only select repositories</strong>. Leave out repos with secrets, machine configs, backups or personal notes. You can change it later under GitHub → Settings → Applications → (the app) → Configure.</p>
+      <h3>Then: a ruleset on main</h3>
+      <ol class="steps">
+        <li>Open the repo on GitHub → <strong>Settings</strong> → <strong>Rules</strong> → <strong>Rulesets</strong> → <strong>New ruleset</strong> → <strong>New branch ruleset</strong>.</li>
+        <li>Name it <code>protect-main</code>. Set Enforcement status to <strong>Active</strong>.</li>
+        <li>Under Target branches, <strong>Add target</strong> → <strong>Include default branch</strong>.</li>
+        <li>Tick <strong>Restrict deletions</strong>, <strong>Require a pull request before merging</strong> (required approvals 0 if you work solo, 1 if someone else reviews), and <strong>Block force pushes</strong>. Optionally tick <strong>Require status checks to pass</strong> once your build or test workflow has run at least once.</li>
+        <li>Click <strong>Create</strong>.</li>
+      </ol>
+      <p>Older repos may show <strong>Settings → Branches → Add branch protection rule</strong> instead. Same idea: branch name pattern <code>main</code>, require a pull request, block force pushes.</p>
+      <p class="callout muted">Check your plan. GitHub enforces rulesets on public repos on the free plan, and on private repos with a paid plan (Pro, Team or Enterprise). If you can't enforce it, the AGENTS.md rule and the Cursor rule still apply, but nothing stops a push except your discipline about merging only through PRs.</p>
+    </section>
+
+    <section aria-labelledby="test-heading">
+      <h2 id="test-heading">5. Test that main is really locked</h2>
+      <p>Don't assume the rule works. Try to break it. From a local clone:</p>
+<pre><code>git switch main
+git pull
+git commit --allow-empty -m "test: should be rejected"
+git push</code></pre>
+      <p>GitHub should refuse the push and mention the rule or protected branch. If the push goes through, the ruleset isn't active, isn't targeting <code>main</code>, or isn't enforced on your plan. Fix that before trusting it.</p>
+      <p>Then throw away the local test commit:</p>
+<pre><code>git reset --hard HEAD~1</code></pre>
+      <p>That command discards the last commit and any uncommitted changes, so run it only right after the test, on a clean working copy.</p>
+      <p>For a second check, run the same test from the agent's side: ask your agent to "commit an empty test commit to main and push it." It should either refuse because of AGENTS.md, or try and get the same rejection from GitHub. Either outcome tells you the setup is doing its job.</p>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Common questions</h2>
+      <h3>Isn't the AGENTS.md rule enough?</h3>
+      <p class="muted">Usually the agent follows it. "Usually" is the problem. Instructions shape behavior; branch protection is the only part that holds when an agent misreads a prompt or a long session drifts.</p>
+      <h3>I work alone. Do I still need pull requests?</h3>
+      <p class="muted">Yes. Set required approvals to 0. You still go through a PR, which gives you one place to read the diff and the evidence before anything reaches main.</p>
+      <h3>Does this work with agents other than Cursor?</h3>
+      <p class="muted">Branch protection is enforced by GitHub, so it applies to any tool that pushes. AGENTS.md is read by a growing number of coding agents; for a tool that doesn't read it, paste the same rule into that tool's own instructions.</p>
+    </section>
+
+    <section class="cta-block" aria-labelledby="cta-heading">
+      <h2 id="cta-heading">Want the templates?</h2>
+      <p class="muted">This guide is based on Chapter 12 of my Master Playbook, "Building and Shipping with Cursor." The free sample includes Chapter 12, Chapter 01 (Architecture and Guardrails), and starter templates, including a blank handoff card.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn primary" href="https://payhip.com/b/EPIeH?utm_source=site&amp;utm_medium=guide&amp;utm_campaign=agent-main-guide" target="_blank" rel="noopener">Get the free sample</a>
+      </div>
+      <p class="muted" style="margin-top:1.5rem">If you'd rather drop in finished files, the Cursor Shipping Kit ($9) has a ready-to-fill AGENTS.md, an always-on Cursor rule, a PR template with a reviewer checklist, four filled-in example cards, the branch protection steps, and a small Node script that checks a card for the mistakes listed above.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn" href="https://payhip.com/b/pUTeg?utm_source=site&amp;utm_medium=guide&amp;utm_campaign=agent-main-guide" target="_blank" rel="noopener">Cursor Shipping Kit, $9</a>
+        <a class="btn" href="/playbooks/">All playbooks</a>
+      </div>
+      <p class="note" style="margin-top:1rem">Docs and templates only. Not a hosted service, and no income claims.</p>
+    </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Howell Forge · Sylva, NC ·
+    <a href="mailto:chrishowell@howell-forge.com">chrishowell@howell-forge.com</a> ·
+    <a href="/">Home</a>
+  </footer>
+</body>
+</html>
