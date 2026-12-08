@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Stop a Coding Agent from Pushing to Main | Howell Forge</title>
-  <meta name="description" content="A practical guide for Cursor and other AI coding agents: one-job handoff cards, an AGENTS.md rule, a PR-only workflow, GitHub branch protection, and a 2-minute test that proves main is locked.">
+  <meta name="description" content="A practical guide for Grok Build (formerly Cursor) and other AI coding agents: one-job handoff cards, an AGENTS.md rule, a PR-only workflow, GitHub branch protection, and a 2-minute test that proves main is locked.">
   <link rel="canonical" href="https://howell-forge.com/guides/stop-agent-pushing-to-main/">
   <meta property="og:title" content="How to Stop a Coding Agent from Pushing to Main">
-  <meta property="og:description" content="Handoff cards, an AGENTS.md rule, PR-only shipping, GitHub branch protection, and a quick test that proves it works. For Cursor and any AI coding agent.">
+  <meta property="og:description" content="Handoff cards, an AGENTS.md rule, PR-only shipping, GitHub branch protection, and a quick test that proves it works. For Grok Build (formerly Cursor) and any AI coding agent.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://howell-forge.com/guides/stop-agent-pushing-to-main/">
   <meta property="og:image" content="https://howell-forge.com/og-image.jpg">
@@ -59,16 +59,16 @@
   <main id="main-content" class="wrap" tabindex="-1">
     <article class="guide">
     <div class="hero">
-      <p class="eyebrow">Guide · Cursor and AI coding agents</p>
+      <p class="eyebrow">Guide · Grok Build (formerly Cursor) and AI coding agents</p>
       <h2>How to stop a coding agent from pushing to main</h2>
-      <p class="sub">Telling an agent "don't push to main" is a request. Branch protection is a wall. You want both: clear instructions so the agent does the right thing, and a GitHub rule that refuses the push when it doesn't. This is the setup I use with Cursor and other agents on a small solo shop's repos. It takes about 15 minutes.</p>
+      <p class="sub">Telling an agent "don't push to main" is a request. Branch protection is a wall. You want both: clear instructions so the agent does the right thing, and a GitHub rule that refuses the push when it doesn't. This is the setup I use with Grok Build (formerly Cursor) and other agents on a small solo shop's repos. It takes about 15 minutes.</p>
     </div>
 
     <section aria-labelledby="short-heading">
       <h2 id="short-heading">The short version</h2>
       <ol class="steps">
         <li><strong>Scope the job.</strong> Every agent session starts from a one-job handoff card: one owner, one goal, a "done when" list you can check, and a "do not" list.</li>
-        <li><strong>Write the rule down.</strong> Put "never push or merge to main; work on a topic branch; open a PR" in <code>AGENTS.md</code> and in a Cursor project rule.</li>
+        <li><strong>Write the rule down.</strong> Put "never push or merge to main; work on a topic branch; open a PR" in <code>AGENTS.md</code> and in a project rule.</li>
         <li><strong>Ship through PRs only.</strong> One card, one branch, one pull request. A human merges.</li>
         <li><strong>Enforce it on GitHub.</strong> A branch ruleset on <code>main</code>: require a pull request, block force pushes, restrict deletions.</li>
         <li><strong>Prove it.</strong> Try to push an empty commit straight to <code>main</code>. GitHub should refuse it.</li>
@@ -86,13 +86,13 @@
         <li><strong>Do not.</strong> The fences. "Push or merge to main" goes on every card, plus whatever is risky for this job.</li>
       </ul>
       <p>Here is a small example:</p>
-<pre><code>owner: cursor
+<pre><code>owner: build
 priority: today
 goal: The footer "Contact" link opens /contact/ instead of a 404.
 done when:
   - Clicking Contact in the footer on the home page loads /contact/ in local preview
   - No other files change (git diff main --stat shows only the footer file)
-  - A PR is open from a cursor/ branch with a screenshot of the working link
+  - A PR is open from a build/ branch with a screenshot of the working link
 do not:
   - Push or merge to main
   - Change the header nav or any other page
@@ -104,10 +104,10 @@ files:
     </section>
 
     <section aria-labelledby="agents-heading">
-      <h2 id="agents-heading">2. Put the rule in AGENTS.md and a Cursor project rule</h2>
-      <p><code>AGENTS.md</code> in the root of your repo is a plain Markdown file that many coding agents read at the start of a session. Cursor also supports project rules in <code>.cursor/rules/</code>, which you can mark to always apply. Put the same short rule in both so it doesn't depend on which tool you open:</p>
+      <h2 id="agents-heading">2. Put the rule in AGENTS.md and a project rule</h2>
+      <p><code>AGENTS.md</code> in the root of your repo is a plain Markdown file that many coding agents read at the start of a session. Grok Build (formerly Cursor) also reads plain Markdown project rules from <code>.grok/rules/</code>, and AGENTS.md is the one file every surface of it reads. Put the same short rule in both so it doesn't depend on which tool or window you open:</p>
 <pre><code>## Branches and PRs
-- Work only on a topic branch: cursor/&lt;topic&gt; (or &lt;toolname&gt;/&lt;topic&gt;).
+- Work only on a topic branch: build/&lt;topic&gt; (or &lt;toolname&gt;/&lt;topic&gt;).
 - Never push, merge, rebase or force-push main. A human merges.
 - One card = one branch = one PR. Open it as a draft until every
   "done when" line is true.
@@ -124,13 +124,13 @@ files:
       <p>The loop is the same every time:</p>
       <ol class="steps">
         <li>Card written and checked.</li>
-        <li>Agent creates a topic branch, for example <code>cursor/footer-contact-link</code>.</li>
+        <li>Agent creates a topic branch, for example <code>build/footer-contact-link</code>.</li>
         <li>Agent makes the change and runs the local preview and tests.</li>
         <li>Agent opens a pull request with evidence for each done-when line.</li>
         <li>You review the diff and the evidence. You merge, or you send it back.</li>
         <li>You check the live result after it deploys.</li>
       </ol>
-      <p>Name branches by who made them: <code>cursor/&lt;topic&gt;</code> for Cursor, <code>claude/&lt;topic&gt;</code> or <code>grok/&lt;topic&gt;</code> for other agents, your own name for yours. When something goes wrong later, the branch name tells you where it came from. In GitHub, Settings → General → <strong>Automatically delete head branches</strong> keeps old branches from piling up.</p>
+      <p>Name branches by who made them: <code>build/&lt;topic&gt;</code> for Grok Build, <code>claude/&lt;topic&gt;</code> or <code>grok/&lt;topic&gt;</code> for other agents, your own name for yours. When something goes wrong later, the branch name tells you where it came from. In GitHub, Settings → General → <strong>Automatically delete head branches</strong> keeps old branches from piling up.</p>
       <p>A pull request template with a short reviewer checklist (no secrets, test mode only, no skipped tests, honest copy) makes step 5 fast. You're reading a list, not rediscovering what to look for.</p>
     </section>
 
@@ -138,7 +138,7 @@ files:
       <h2 id="protect-heading">4. Turn on GitHub branch protection</h2>
       <p>Everything above asks nicely. This step makes GitHub refuse a direct push to <code>main</code>, from an agent or from you on a tired day.</p>
       <h3>First: limit what the agent can reach</h3>
-      <p>When you connect Cursor or any other agent's GitHub app, choose <strong>Only select repositories</strong>. Leave out repos with secrets, machine configs, backups or personal notes. You can change it later under GitHub → Settings → Applications → (the app) → Configure.</p>
+      <p>When you connect Grok Build or any other agent's GitHub app, choose <strong>Only select repositories</strong>. Leave out repos with secrets, machine configs, backups or personal notes. You can change it later under GitHub → Settings → Applications → (the app) → Configure.</p>
       <h3>Then: a ruleset on main</h3>
       <ol class="steps">
         <li>Open the repo on GitHub → <strong>Settings</strong> → <strong>Rules</strong> → <strong>Rulesets</strong> → <strong>New ruleset</strong> → <strong>New branch ruleset</strong>.</li>
@@ -148,7 +148,7 @@ files:
         <li>Click <strong>Create</strong>.</li>
       </ol>
       <p>Older repos may show <strong>Settings → Branches → Add branch protection rule</strong> instead. Same idea: branch name pattern <code>main</code>, require a pull request, block force pushes.</p>
-      <p class="callout muted">Check your plan. GitHub enforces rulesets on public repos on the free plan, and on private repos with a paid plan (Pro, Team or Enterprise). If you can't enforce it, the AGENTS.md rule and the Cursor rule still apply, but nothing stops a push except your discipline about merging only through PRs.</p>
+      <p class="callout muted">Check your plan. GitHub enforces rulesets on public repos on the free plan, and on private repos with a paid plan (Pro, Team or Enterprise). If you can't enforce it, the AGENTS.md rule and the project rule still apply, but nothing stops a push except your discipline about merging only through PRs.</p>
     </section>
 
     <section aria-labelledby="test-heading">
@@ -171,19 +171,19 @@ git push</code></pre>
       <p class="muted">Usually the agent follows it. "Usually" is the problem. Instructions shape behavior; branch protection is the only part that holds when an agent misreads a prompt or a long session drifts.</p>
       <h3>I work alone. Do I still need pull requests?</h3>
       <p class="muted">Yes. Set required approvals to 0. You still go through a PR, which gives you one place to read the diff and the evidence before anything reaches main.</p>
-      <h3>Does this work with agents other than Cursor?</h3>
+      <h3>Does this work with agents other than Grok Build?</h3>
       <p class="muted">Branch protection is enforced by GitHub, so it applies to any tool that pushes. AGENTS.md is read by a growing number of coding agents; for a tool that doesn't read it, paste the same rule into that tool's own instructions.</p>
     </section>
 
     <section class="cta-block" aria-labelledby="cta-heading">
       <h2 id="cta-heading">Want the templates?</h2>
-      <p class="muted">This guide is based on Chapter 12 of my Master Playbook, "Building and Shipping with Cursor." The free sample includes Chapter 12, Chapter 01 (Architecture and Guardrails), and starter templates, including a blank handoff card.</p>
+      <p class="muted">This guide is based on Chapter 12 of my Master Playbook, "Building and Shipping with Cursor" (Cursor is now called Grok Build). The free sample includes Chapter 12, Chapter 01 (Architecture and Guardrails), and starter templates, including a blank handoff card.</p>
       <div class="btns" style="justify-content:center">
         <a class="btn primary" href="https://payhip.com/b/EPIeH?utm_source=site&amp;utm_medium=guide&amp;utm_campaign=agent-main-guide" target="_blank" rel="noopener">Get the free sample</a>
       </div>
-      <p class="muted" style="margin-top:1.5rem">If you'd rather drop in finished files, the Cursor Shipping Kit ($9) has a ready-to-fill AGENTS.md, an always-on Cursor rule, a PR template with a reviewer checklist, four filled-in example cards, the branch protection steps, and a small Node script that checks a card for the mistakes listed above.</p>
+      <p class="muted" style="margin-top:1.5rem">If you'd rather drop in finished files, the Agent Shipping Kit ($9) has a ready-to-fill AGENTS.md, a project rule file, a PR template with a reviewer checklist, four filled-in example cards, the branch protection steps, and a small Node script that checks a card for the mistakes listed above.</p>
       <div class="btns" style="justify-content:center">
-        <a class="btn" href="https://payhip.com/b/pUTeg?utm_source=site&amp;utm_medium=guide&amp;utm_campaign=agent-main-guide" target="_blank" rel="noopener">Cursor Shipping Kit, $9</a>
+        <a class="btn" href="https://payhip.com/b/pUTeg?utm_source=site&amp;utm_medium=guide&amp;utm_campaign=agent-main-guide" target="_blank" rel="noopener">Agent Shipping Kit, $9</a>
         <a class="btn" href="/playbooks/">All playbooks</a>
       </div>
       <p class="note" style="margin-top:1rem">Docs and templates only. Not a hosted service, and no income claims.</p>
