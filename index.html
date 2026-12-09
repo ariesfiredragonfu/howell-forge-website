@@ -52,6 +52,9 @@
     }
     </script>
 
+    <!-- Lets CSS hide .scroll-reveal blocks for the fade-in only when JS runs; without JS they stay visible. -->
+    <script>document.documentElement.classList.add('js');</script>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" integrity="sha384-tMH8h3BGESGckSAVGZ82T9n90ztNXxvdwvdM6UoR56cYcf+0iGXBliJ29D+wZ/x8" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" integrity="sha384-bm7MnzvK++ykSwVJ2tynSE5TRdN+xL418osEVF2DE/L/gfWHj91J2Sphe582B1Bh" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js" integrity="sha384-uDUzAob8VRybYi68YL5W/y5Uel6PtqYSI0YHiTQB400WGPc/TVqL2dHYDkGKdBnw" crossorigin="anonymous"></script>
@@ -556,10 +559,13 @@
             50% { border-color: #00d4ff; box-shadow: 0 0 12px rgba(0, 212, 255, 0.5); }
         }
 
-        /* ── Phase 2: Scroll reveal + Text wipe ── */
-        .scroll-reveal {
+        /* ── Phase 2: Scroll reveal + Text wipe ──
+           Visible by default. Hidden for the fade-in only when JS has tagged <html class="js">. */
+        .js .scroll-reveal {
             opacity: 0;
             transform: translateY(24px);
+        }
+        .scroll-reveal {
             transition: opacity 0.6s ease-out, transform 0.6s ease-out, box-shadow 0.6s ease-out;
         }
         .scroll-reveal.glow-visible {
@@ -658,7 +664,7 @@
             .header, .footer, .modal, .products-hero, .hero-above, .hero-below, .playbook-wide, .pricing-card, .home-product-card, .audit-spotlight, .readability-panel, .include-item, .stack-icons, .nav-button, .landing-hero { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
             .nav-button, .loading, .modal { transition: none; animation: none; }
             .brutal-cta:hover { animation: none; }
-            .scroll-reveal { opacity: 1; transform: none; }
+            .scroll-reveal, .js .scroll-reveal { opacity: 1; transform: none; transition: none; }
             .scroll-reveal.glow-visible { box-shadow: none; }
             .reveal-text { animation: none; opacity: 1; transform: none; }
             .btn-full.saving .save-spinner { animation: none; }
@@ -954,14 +960,38 @@
                 if (authUser && getToken()) { apiFetch('/auth/me').then(data => { if (data.error) { clearAuth(); setAuthUser(null); } }).catch(() => {}); }
             }, []);
 
+            // Scroll reveal. Blocks can mount after this effect runs (or be remounted by a re-render),
+            // so also watch the DOM for new .scroll-reveal nodes. A timed fallback reveals anything
+            // still hidden so content can never stay invisible.
             React.useEffect(() => {
-                const els = document.querySelectorAll('.scroll-reveal');
-                if (!els.length) return;
-                const obs = new IntersectionObserver((entries) => {
-                    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('glow-visible'); });
+                const reveal = el => el.classList.add('glow-visible');
+                if (!('IntersectionObserver' in window)) {
+                    document.querySelectorAll('.scroll-reveal').forEach(reveal);
+                    return;
+                }
+                const watched = new WeakSet();
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } });
                 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-                els.forEach(el => obs.observe(el));
-                return () => obs.disconnect();
+                const scan = () => document.querySelectorAll('.scroll-reveal:not(.glow-visible)').forEach(el => {
+                    if (!watched.has(el)) { watched.add(el); io.observe(el); }
+                });
+                scan();
+                const mo = new MutationObserver(scan);
+                mo.observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
+                const fallback = setTimeout(() => {
+                    document.querySelectorAll('.scroll-reveal:not(.glow-visible)').forEach(el => {
+                        const r = el.getBoundingClientRect();
+                        if (r.top < window.innerHeight * 1.5) reveal(el);
+                    });
+                }, 2000);
+                const onScrollFallback = () => {
+                    document.querySelectorAll('.scroll-reveal:not(.glow-visible)').forEach(el => {
+                        if (el.getBoundingClientRect().top < window.innerHeight) reveal(el);
+                    });
+                };
+                window.addEventListener('scroll', onScrollFallback, { passive: true });
+                return () => { io.disconnect(); mo.disconnect(); clearTimeout(fallback); window.removeEventListener('scroll', onScrollFallback); };
             }, [page]);
 
             React.useEffect(() => { setExpandedAgent(null); }, [page]);
@@ -1248,9 +1278,11 @@
                                         <a href="https://buy.stripe.com/3cIbIUf7Xbmq5Gw1TS7Zu03" className="card-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open('https://buy.stripe.com/3cIbIUf7Xbmq5Gw1TS7Zu03','_blank'));}}>Subscribe — $9.99/mo</a>
                                     </div>
                                 </div>
-                                <InstantPaySection />
-                                <div id="pay-usdc" className="scroll-reveal"><UsdcPaymentSection /></div>
-                                <div className="scroll-reveal"><WalletSection /></div>
+                                {/* Called as functions (not <X />): they're defined inside App, so as components
+                                    React would remount them on every render and drop their reveal class. */}
+                                {InstantPaySection()}
+                                <div id="pay-usdc" className="scroll-reveal">{UsdcPaymentSection()}</div>
+                                <div className="scroll-reveal">{WalletSection()}</div>
                                 <div className="scroll-reveal"><QuoteForm user={authUser} /></div>
                             </>
                         )}
