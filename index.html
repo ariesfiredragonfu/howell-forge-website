@@ -1272,6 +1272,10 @@
                                         <a href={CNC_TOOLKIT_URL} className="card-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(CNC_TOOLKIT_URL,'_blank'));}}>Buy the Small-Shop CNC Toolkit, $19</a>
                                         {' '}<a href="/playbooks/#cnc-toolkit" style={{color:'#4d9fff',fontSize:'0.9rem'}}>Details</a>
                                     </div>
+                                </div>
+                                {/* GroundChiFlow is separate from the metal and AI products: own labeled row. */}
+                                <div className="landing-section-title scroll-reveal glow-visible">Other projects</div>
+                                <div className="home-products scroll-reveal glow-visible" style={{gridTemplateColumns:'repeat(auto-fill, minmax(280px, 1fr))'}}>
                                     <div className="home-product-card">
                                         <h3>Health App (GroundChiFlow)</h3>
                                         <p className="price">$9.99/mo</p>
@@ -1284,6 +1288,7 @@
                                             <li>Use in browser — no app store needed</li>
                                         </ul>
                                         <a href="https://buy.stripe.com/3cIbIUf7Xbmq5Gw1TS7Zu03" className="card-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open('https://buy.stripe.com/3cIbIUf7Xbmq5Gw1TS7Zu03','_blank'));}}>Subscribe — $9.99/mo</a>
+                                        {' '}<a href="#" onClick={(e)=>{e.preventDefault();setPage('groundchiflow');}} style={{color:'#4d9fff',fontSize:'0.9rem'}}>Details</a>
                                     </div>
                                 </div>
                                 {/* Called as functions (not <X />): they're defined inside App, so as components
