@@ -2,12 +2,28 @@
  * ARIA chat widget for Howell Forge website.
  * Set window.ARIA_CHAT_WS_URL (e.g. "wss://your-agent-host/ws/chat") to use live ARIA.
  * Same protocol as dashboard useAriaChat: send { message: "..." }, receive { type: "chunk", text } then { type: "done" }.
+ * Or set data-aria-http="https://chat.howell-forge.com/chat" to use the Dell front desk:
+ * POST { message, session_id } -> { reply }. With neither set, built-in answers are used.
  */
 (function() {
     var ARIA_WS_URL = typeof window !== 'undefined' && (window.ARIA_CHAT_WS_URL || (function() {
         var s = document.currentScript;
         return s && s.getAttribute && s.getAttribute('data-aria-ws');
     })());
+    var ARIA_HTTP_URL = typeof window !== 'undefined' && (window.ARIA_CHAT_HTTP_URL || (function() {
+        var s = document.currentScript;
+        return s && s.getAttribute && s.getAttribute('data-aria-http');
+    })());
+    var ARIA_SESSION = (function() {
+        try {
+            var id = sessionStorage.getItem('aria-session');
+            if (!id) {
+                id = Math.random().toString(36).slice(2) + Date.now().toString(36);
+                sessionStorage.setItem('aria-session', id);
+            }
+            return id;
+        } catch (e) { return Math.random().toString(36).slice(2); }
+    })();
 
     var s = document.createElement('style');
     s.textContent = [
@@ -165,11 +181,40 @@
         return true;
     }
 
+    function sendHttp(text) {
+        addMsg('bot', 'ARIA is thinking…', true);
+        sendBtn.disabled = true;
+        var done = function(reply) {
+            removeStreamingPlaceholder();
+            addMsg('bot', reply);
+            sendBtn.disabled = false;
+        };
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = setTimeout(function() { if (ctrl) ctrl.abort(); }, 30000);
+        fetch(ARIA_HTTP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text, session_id: ARIA_SESSION }),
+            signal: ctrl ? ctrl.signal : undefined
+        }).then(function(r) { return r.json(); }).then(function(data) {
+            clearTimeout(timer);
+            done((data && data.reply) || stubReply(text));
+        }).catch(function() {
+            clearTimeout(timer);
+            done(stubReply(text));
+        });
+    }
+
     function onSend() {
         var text = (input.value || '').trim();
         if (!text) return;
         addMsg('user', text);
         input.value = '';
+
+        if (ARIA_HTTP_URL) {
+            sendHttp(text);
+            return;
+        }
 
         if (!ARIA_WS_URL) {
             setTimeout(function() { addMsg('bot', stubReply(text)); }, 400);
