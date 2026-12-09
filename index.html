@@ -62,7 +62,7 @@
 
     <!-- ARIA chat (do not remove) -->
     <script>if (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.hostname.startsWith("192.168."))) { window.ARIA_CHAT_WS_URL = ""; }</script>
-    <script src="aria-chat.js?v=19" defer></script>
+    <script src="aria-chat.js?v=20" defer></script>
 
     <style>
         @keyframes pulse {
@@ -116,15 +116,19 @@
             color: #aaa;
             padding: 1rem;
             text-align: center;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
+            /* Normal footer at the end of the page (was position: fixed and covered card text). */
+            position: relative;
+            /* Keep footer text clear of the 56px chat bubble in the bottom-right corner. */
+            padding-right: 5rem;
+            padding-left: 5rem;
             font-size: 0.85rem;
+            margin-top: 2rem;
             border-top: var(--hf-chrome-border);
             box-shadow: var(--hf-chrome-shadow);
             backdrop-filter: var(--hf-chrome-glass);
             -webkit-backdrop-filter: var(--hf-chrome-glass);
         }
+        @media (max-width: 600px) { .footer { padding-left: 1rem; } }
 
         /* (AI Ecosystem hub removed from main shell — lean cut) */
         .ae-shell-subnav {
@@ -738,6 +742,10 @@
         <p>Email remains the most reliable way to reach us for quotes, partnerships, and technical questions: use the contact page linked in the header when the app has finished loading, or write directly if you already have a thread. We read every serious inquiry and will tell you quickly if a job is outside our sweet spot rather than overpromising capacity.</p>
         <p>Thank you for reading this far. Whether you came for metal, for automation, or for both, we built Howell Forge to reward careful operators—people who measure twice, automate once, and still leave room for craftsmanship.</p>
     </article>
+
+    <!-- Site footer: static HTML after #site-overview so it sits at the true end of the page
+         (it used to be position: fixed inside the React app and covered card text). -->
+    <footer class="footer">&copy; 2026 Howell Forge. All rights reserved. &nbsp;|&nbsp; Website created by Agent Forge. Created by Chris Howell. &nbsp;|&nbsp; Powered by <a href="https://elizaos.ai" target="_blank" rel="noopener" style="color:#4d9fff">ElizaOS</a> &mdash; created by <a href="https://github.com/lalalune" target="_blank" rel="noopener" style="color:#4d9fff">Shaw Walters</a></footer>
 
     <script>
         setTimeout(function() {
@@ -1514,7 +1522,6 @@
                     <div>
                         <Header />
                         <MainContent />
-                        <div className="footer">&copy; 2026 Howell Forge. All rights reserved. &nbsp;|&nbsp; Website created by Agent Forge. Created by Chris Howell. &nbsp;|&nbsp; Powered by <a href="https://elizaos.ai" target="_blank" rel="noopener" style={{color:'#4d9fff'}}>ElizaOS</a> &mdash; created by <a href="https://github.com/lalalune" target="_blank" rel="noopener" style={{color:'#4d9fff'}}>Shaw Walters</a></div>
                         {showAuth && <AuthModal onClose={() => setShowAuth(false)} onAuth={(user) => { setAuthUser(user); setPage('home'); }} />}
                     </div>
                 </ErrorBoundary>

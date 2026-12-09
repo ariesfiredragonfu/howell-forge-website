@@ -11,7 +11,7 @@
 
     var s = document.createElement('style');
     s.textContent = [
-        '#aria-chat-wrap { position: fixed; bottom: 4rem; right: 1rem; z-index: 9999; }',
+        '#aria-chat-wrap { position: fixed; bottom: 1rem; right: 1rem; z-index: 9999; }',
         '#aria-chat-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #0052ff, #003dbf); color: white; border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(0,82,255,0.5); display: flex; align-items: center; justify-content: center; }',
         '#aria-chat-btn:hover { transform: scale(1.05); }',
         '#aria-chat-btn svg { width: 26px; height: 26px; }',
