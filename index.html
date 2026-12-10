@@ -385,6 +385,8 @@
             border-radius: var(--hf-panel-radius);
             overflow: hidden;
             margin: 0 auto 1.5rem auto;
+            /* Explicit width: with aspect-ratio, min-height would otherwise force ~502px of width on phones. */
+            width: 100%;
             max-width: 960px;
             background-color: #1a1a22;
             background-image: url('og-image-small.jpg');
