@@ -865,14 +865,17 @@
             const [loading, setLoading] = React.useState(false);
             const [saved, setSaved] = React.useState(false);
             const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
-            const submit = async (e) => {
-                e.preventDefault(); setLoading(true); setStatus(null); setSaved(false);
-                try {
-                    const data = await apiFetch('/api/quote', { method: 'POST', body: JSON.stringify(form) });
-                    if (data.error) { setStatus({ type: 'error', msg: data.error }); return; }
-                    setStatus({ type: 'success', msg: data.message }); setForm(f => ({ ...f, details: '' })); setSaved(true);
-                    setTimeout(() => setSaved(false), 2200);
-                } catch { setStatus({ type: 'error', msg: 'Failed to send. Please email us directly.' }); } finally { setLoading(false); }
+            // The old Railway /api/quote server is gone, so the form opens the visitor's email app
+            // with the request filled in. Swap this for the Tally "Part request" form once it exists.
+            const QUOTE_EMAIL = 'chrishowell@howell-forge.com';
+            const submit = (e) => {
+                e.preventDefault(); setStatus(null);
+                const name = (user?.name || form.name || '').trim();
+                const email = (user?.email || form.email || '').trim();
+                const subject = 'Quote request' + (name ? ' from ' + name : '');
+                const body = 'Name: ' + name + '\nEmail: ' + email + '\n\nProject details:\n' + form.details.trim() + '\n';
+                window.location.href = 'mailto:' + QUOTE_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+                setStatus({ type: 'success', msg: 'Your email app should open with this request filled in. Press Send there. If nothing opens, email ' + QUOTE_EMAIL + '.' });
             };
             const btnClass = ['btn-full', loading && 'saving', saved && 'saved'].filter(Boolean).join(' ');
             return (
@@ -890,7 +893,7 @@
                         {status && <p className={status.type === 'success' ? 'form-success' : 'form-error'}>{status.msg}</p>}
                         <button type="submit" className={btnClass} disabled={loading}>
                             {loading && <span className="save-spinner" />}
-                            {loading ? 'Sending...' : saved ? 'Saved ✓' : 'Send Quote Request'}
+                            {loading ? 'Sending...' : saved ? 'Saved ✓' : 'Email Quote Request'}
                         </button>
                     </form>
                 </div>
