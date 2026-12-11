@@ -777,6 +777,9 @@
         const FREE_SAMPLE_URL = "https://payhip.com/b/EPIeH";
         const CURSOR_SHIPPING_KIT_URL = "https://payhip.com/b/pUTeg";
         const CNC_TOOLKIT_URL = "https://payhip.com/b/yUsnc";
+        // Accounts (Sign In, My Account, orders/quotes history) used the Railway shop API, which is gone.
+        // Off until there's a sign-in service; quotes don't need an account. Set true to bring them back.
+        const ACCOUNTS_ENABLED = false;
         const getToken = () => localStorage.getItem('hf_token');
         const getUser  = () => { try { return JSON.parse(localStorage.getItem('hf_user') || 'null'); } catch { return null; } };
         const saveAuth = (token, user) => { localStorage.setItem('hf_token', token); localStorage.setItem('hf_user', JSON.stringify(user)); };
@@ -985,7 +988,10 @@
             })();
             const [page, setPage] = React.useState(initialPage);
             const [expandedAgent, setExpandedAgent] = React.useState(null);
-            const [authUser, setAuthUser] = React.useState(getUser);
+            const [authUser, setAuthUser] = React.useState(() => {
+                if (!ACCOUNTS_ENABLED) { clearAuth(); return null; } // forget old sign-ins from the Railway days
+                return getUser();
+            });
             const [showAuth, setShowAuth] = React.useState(false);
             const [account, setAccount] = React.useState(null);
             const [isConnecting, setIsConnecting] = React.useState(false);
@@ -1214,14 +1220,14 @@
                             <button className="nav-button" onClick={() => setPage('groundchiflow')} style={page === 'groundchiflow' ? { background: '#0052ff' } : {}}>GroundChiFlow</button>
                             <button className="nav-button" onClick={() => setPage('contact')} style={page === 'contact' ? { background: '#0052ff' } : {}}>Connect</button>
                             <button className="nav-button" onClick={() => setPage('about')} style={page === 'about' ? { background: '#0052ff' } : {}}>About</button>
-                            {authUser ? (
+                            {ACCOUNTS_ENABLED && (authUser ? (
                                 <button className="nav-button success" onClick={() => setPage('account')}>
                                     {authUser.name.split(' ')[0]}
                                     {authUser.role === 'admin' && <span className="account-badge admin" style={{marginLeft:'6px'}}>ADMIN</span>}
                                 </button>
                             ) : (
                                 <button className="nav-button primary" onClick={() => setShowAuth(true)}>Sign In</button>
-                            )}
+                            ))}
                         </div>
                     </div>
                 );
@@ -1562,7 +1568,7 @@
                     <div>
                         <Header />
                         <MainContent />
-                        {showAuth && <AuthModal onClose={() => setShowAuth(false)} onAuth={(user) => { setAuthUser(user); setPage('home'); }} />}
+                        {ACCOUNTS_ENABLED && showAuth && <AuthModal onClose={() => setShowAuth(false)} onAuth={(user) => { setAuthUser(user); setPage('home'); }} />}
                     </div>
                 </ErrorBoundary>
             );
