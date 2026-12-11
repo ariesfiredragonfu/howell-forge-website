@@ -865,14 +865,44 @@
             const [loading, setLoading] = React.useState(false);
             const [saved, setSaved] = React.useState(false);
             const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
+            // Quotes go to the front desk on the Dell (through the Cloudflare tunnel). If it can't be
+            // reached, the form falls back to opening the visitor's email app with the request filled in.
+            const QUOTE_URL = 'https://frontdesk.howell-forge.com/quote';
+            const QUOTE_EMAIL = 'chrishowell@howell-forge.com';
+            const [trap, setTrap] = React.useState(''); // hidden honeypot: people never see or fill it
+            const emailFallback = (name, email, details) => {
+                const subject = 'Quote request' + (name ? ' from ' + name : '');
+                const body = 'Name: ' + name + '\nEmail: ' + email + '\n\nProject details:\n' + details + '\n';
+                window.location.href = 'mailto:' + QUOTE_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+                setStatus({ type: 'success', msg: "Our quote system didn't answer, so your email app should open with this request filled in. Press Send there. If nothing opens, email " + QUOTE_EMAIL + '.' });
+            };
             const submit = async (e) => {
-                e.preventDefault(); setLoading(true); setStatus(null); setSaved(false);
+                e.preventDefault(); setStatus(null); setSaved(false);
+                const name = (user?.name || form.name || '').trim();
+                const email = (user?.email || form.email || '').trim();
+                const details = form.details.trim();
+                setLoading(true);
                 try {
-                    const data = await apiFetch('/api/quote', { method: 'POST', body: JSON.stringify(form) });
-                    if (data.error) { setStatus({ type: 'error', msg: data.error }); return; }
-                    setStatus({ type: 'success', msg: data.message }); setForm(f => ({ ...f, details: '' })); setSaved(true);
-                    setTimeout(() => setSaved(false), 2200);
-                } catch { setStatus({ type: 'error', msg: 'Failed to send. Please email us directly.' }); } finally { setLoading(false); }
+                    const ctrl = new AbortController();
+                    const timer = setTimeout(() => ctrl.abort(), 10000);
+                    const res = await fetch(QUOTE_URL, {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
+                        body: JSON.stringify({ name, email, details, company_website: trap }),
+                    });
+                    clearTimeout(timer);
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.ok) {
+                        setStatus({ type: 'success', msg: data.message || 'Thanks! Your quote request was sent.' });
+                        setForm(f => ({ ...f, details: '' })); setSaved(true);
+                        setTimeout(() => setSaved(false), 2200);
+                    } else if (res.status === 400 || res.status === 429) {
+                        setStatus({ type: 'error', msg: data.error || ('Please check the form, or email ' + QUOTE_EMAIL + '.') });
+                    } else {
+                        emailFallback(name, email, details);
+                    }
+                } catch {
+                    emailFallback(name, email, details);
+                } finally { setLoading(false); }
             };
             const btnClass = ['btn-full', loading && 'saving', saved && 'saved'].filter(Boolean).join(' ');
             return (
@@ -881,16 +911,19 @@
                     <form onSubmit={submit}>
                         {!user && (
                             <div style={{display:'flex',gap:'1rem',flexWrap:'wrap',marginBottom:'0.5rem'}}>
-                                <div className="form-group" style={{flex:1,minWidth:'140px'}}><label>Your Name</label><input type="text" value={form.name} onChange={set('name')} placeholder="Full name" required /></div>
-                                <div className="form-group" style={{flex:1,minWidth:'140px'}}><label>Email</label><input type="email" value={form.email} onChange={set('email')} placeholder="you@example.com" required /></div>
+                                <div className="form-group" style={{flex:1,minWidth:'140px'}}><label>Your Name</label><input type="text" value={form.name} onChange={set('name')} placeholder="Full name" maxLength={100} required /></div>
+                                <div className="form-group" style={{flex:1,minWidth:'140px'}}><label>Email</label><input type="email" value={form.email} onChange={set('email')} placeholder="you@example.com" maxLength={200} required /></div>
                             </div>
                         )}
                         {user && <p style={{color:'#888',fontSize:'0.85rem',marginBottom:'0.75rem'}}>Submitting as <strong style={{color:'#ccc'}}>{user.name}</strong> ({user.email})</p>}
-                        <div className="form-group"><label>Project Details</label><textarea value={form.details} onChange={set('details')} placeholder="Describe your part: material, dimensions, quantity, tolerances, finish, timeline..." required /></div>
+                        <div className="form-group"><label>Project Details</label><textarea value={form.details} onChange={set('details')} placeholder="Describe your part: material, dimensions, quantity, tolerances, finish, timeline..." maxLength={4000} required /></div>
+                        <div aria-hidden="true" style={{position:'absolute',left:'-10000px',width:'1px',height:'1px',overflow:'hidden'}}>
+                            <label>Company website<input type="text" name="company_website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label>
+                        </div>
                         {status && <p className={status.type === 'success' ? 'form-success' : 'form-error'}>{status.msg}</p>}
                         <button type="submit" className={btnClass} disabled={loading}>
                             {loading && <span className="save-spinner" />}
-                            {loading ? 'Sending...' : saved ? 'Saved ✓' : 'Send Quote Request'}
+                            {loading ? 'Sending...' : saved ? 'Sent ✓' : 'Send Quote Request'}
                         </button>
                     </form>
                 </div>
