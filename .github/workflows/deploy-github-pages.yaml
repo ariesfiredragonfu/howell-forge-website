@@ -43,9 +43,11 @@ jobs:
         run: |
           set -e
           if [ -z "${EXPO_PUBLIC_GROK_BRIDGE_URL}" ]; then
-            echo "::warning::EXPO_PUBLIC_GROK_BRIDGE_URL is not set. Coach will use default (grok.howell-forge.com). For Railway 24/7, add this secret with your Railway bridge URL."
+            echo "::warning::EXPO_PUBLIC_GROK_BRIDGE_URL is not set. Coach will use the app's built-in default address."
+          elif curl -s -o /dev/null -m 10 "${EXPO_PUBLIC_GROK_BRIDGE_URL%/}/health"; then
+            echo "::notice::Coach bridge answers at the configured address."
           else
-            echo "::notice::EXPO_PUBLIC_GROK_BRIDGE_URL is set (Coach will use Railway/custom bridge)."
+            echo "::warning::Coach bridge is not reachable at the configured address. The app will show Coach as resting until it is back."
           fi
           GCF_REPO="ariesfiredragonfu/ground-chi-flow"
           GCF_BRANCH="master"
@@ -76,7 +78,7 @@ jobs:
           fi
           # Force bridge URL into .env so Expo web build definitely sees it (avoids CI env not inlining)
           printf 'EXPO_PUBLIC_GROK_BRIDGE_URL=%s\n' "$EXPO_PUBLIC_GROK_BRIDGE_URL" > .env
-          # Also patch grokBridge.ts so DEFAULT_BRIDGE_URL is literally the Railway URL (guarantees bundle has it)
+          # Also patch grokBridge.ts so DEFAULT_BRIDGE_URL is literally the configured bridge URL (guarantees bundle has it)
           if [ -n "$EXPO_PUBLIC_GROK_BRIDGE_URL" ] && [ -f lib/grokBridge.ts ]; then
             node -e "
               const fs = require('fs');
