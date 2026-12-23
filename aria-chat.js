@@ -37,7 +37,7 @@
     wrap.innerHTML = [
         '<div id="aria-chat-panel">',
         '  <div class="head">Chat <span>— ARIA</span><button type="button" class="aria-close" id="aria-close-btn" aria-label="Minimize chat">×</button></div>',
-        '  <div class="msgs" id="aria-msgs"><div class="aria-msg bot">Hi, I\'m ARIA. Ask about metal parts, Agent Forge, Forge Lens, GroundChiFlow, pricing, or quotes.</div></div>',
+        '  <div class="msgs" id="aria-msgs"><div class="aria-msg bot">Hi, I\'m ARIA. Ask about metal parts, GroundChiFlow, local services, or quotes.</div></div>',
         '  <div class="row">',
         '    <input type="text" id="aria-input" placeholder="Type a message..." />',
         '    <button type="button" class="send" id="aria-send">Send</button>',
@@ -79,13 +79,13 @@
         var lower = text.toLowerCase().trim();
 
         if (/\bforge lens\b|forgelens|web3 agent kit/.test(lower))
-            return 'Forge Lens is a read-only Web3 agent kit (local fork, ElizaOS templates). Example agents are hard-coded to refuse moving funds. It is not for sale right now. See /forge-lens/ for details. Agent Forge ops crew is in development; see /agent-forge/ for status.';
+            return "That is not for sale. Right now we offer GroundChiFlow (our wellness app, free during beta) and custom metal parts by quote.";
 
         if (/\bquantum agent health\b|\bqah\b|reforge|rehab planning agent|pennylane.*rehab|rehab.*pennylane/.test(lower))
-            return 'Quantum Agent Health (QAH) is a soft, secondary offer: clinic-adjacent rehab planning, GroundChiFlow handoff export, and simulator-first quantum-informed risk (PennyLane). Founding: $25/mo or $250/yr via ?page=qah or qah.html. Not FDA clearance; not a quantum-enabled-agents claim.';
+            return "That is not for sale. Right now we offer GroundChiFlow (our wellness app, free during beta) and custom metal parts by quote.";
 
         if (/price|pricing|cost|how much|497|1497|97\/?mo|monthly|one-?time|playbook|39|297|29|\b25\b|\b250\b|9\.99|79\.99/.test(lower))
-            return 'Pricing on the site: GroundChiFlow $9.99/mo or $79.99/yr (Stripe). QAH founding $25/mo or $250/yr. Forge Lens is not for sale right now. Agent Forge sales are paused — no checkout until the product is ready. Metal parts: quote via contact or USDC on Base on the home page.';
+            return "GroundChiFlow is free during beta. At launch it is $9.99/mo or $79.99/yr. Metal parts are priced by quote: use the quote form on the home page.";
 
         if (/quote|metal|part|cnc|machining|fabricat|order|prototype|custom part/.test(lower))
             return "For metal parts or CNC modeling: use the contact page or the quote section on the home page. Include material, dimensions, quantity, tolerances, and timeline. We'll reply within one business day.";
@@ -94,24 +94,24 @@
             return 'Email chrishowell@howell-forge.com. Business hours: Mon–Fri 9–5 EST.';
 
         if (/agent forge|agentforge|agents?|crew|elizaos|eliza|deploy|forged?|business crew/.test(lower))
-            return 'Agent Forge is a Python agent crew with Eliza-style memory — in active development at Howell Forge. Public sales are paused until we can deliver what we describe. Status: /agent-forge/. For read-only study templates, see Forge Lens at /forge-lens/.';
+            return "That is not for sale. Right now we offer GroundChiFlow (our wellness app, free during beta) and custom metal parts by quote.";
 
         if (/what is|what\'s|howell forge|who are you|tell me about/.test(lower))
-            return 'Howell Forge combines Fusion 360 part modeling with Agent Forge (ops agents in development), GroundChiFlow (wellness app), optional QAH (soft secondary), and Forge Lens (read-only Web3 agent kit, not for sale right now). Built by makers, for makers.';
+            return "Howell Forge is a one-person CNC and custom fabrication shop in Sylva, NC. We make metal parts to order, and we build GroundChiFlow, a wellness app that is free during beta.";
 
         if (/stripe|payment|pay|buy|purchase|checkout|card/.test(lower))
-            return 'Stripe checkout is live for GroundChiFlow and QAH (secondary). Agent Forge checkout is paused. Forge Lens is not for sale right now. For metal parts we also accept USDC on Base — see Pay with USDC on the home page.';
+            return "GroundChiFlow checkout runs through Stripe. For metal parts, get a quote first; payment options are on the home page.";
 
         if (/usdc|crypto|base|wallet|0x/.test(lower))
             return 'We accept USDC on the Base network for metal parts. Send to the address shown on the home page. Only USDC on Base — other tokens or networks may result in loss of funds.';
 
         if (/^(hi|hello|hey|howdy|yo)\s*!?$|^hi there|good (morning|afternoon|evening)/.test(lower))
-            return "Hi! I'm ARIA. I can help with metal parts, Agent Forge, Forge Lens, GroundChiFlow, QAH, pricing, or quotes. What would you like to know?";
+            return "Hi! I'm ARIA. I can help with metal parts, GroundChiFlow, local services, or quotes. What would you like to know?";
 
         if (/help|what can you|what do you|options?|assist/.test(lower))
-            return "I can answer about: Agent Forge (in development), Forge Lens Web3 kit, Quantum Agent Health / QAH ($25/mo founding), GroundChiFlow, metal parts, quotes, Stripe/USDC, and contact.";
+            return "I can answer about: GroundChiFlow, metal parts, quotes, payment, and contact.";
 
-        return "I'm ARIA. Try asking: \"What is Agent Forge?\" \"Forge Lens pricing?\" \"GroundChiFlow cost?\" or \"How do I get a quote for a part?\"";
+        return "I'm ARIA. Try asking: \"GroundChiFlow cost?\" or \"How do I get a quote for a part?\"";
     }
 
     var ws = null;
