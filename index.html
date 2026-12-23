@@ -62,7 +62,7 @@
 
     <!-- ARIA chat (do not remove) -->
     <script>if (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.hostname.startsWith("192.168."))) { window.ARIA_CHAT_WS_URL = ""; }</script>
-    <script src="aria-chat.js?v=20" defer></script>
+    <script src="aria-chat.js?v=21" defer></script>
 
     <style>
         @keyframes pulse {
@@ -772,11 +772,8 @@
         const CASHAPP_QR_URL = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(CASHAPP_URL)}`;
         const PAY_HANDLES_ARE_MOCK = false;
         const API = "https://howell-forge-shop-production.up.railway.app";
-        const PLAYBOOK_CHECKOUT_URL = "https://payhip.com/b/drRaG";
-        const MASTER_PLAYBOOK_CHECKOUT_URL = "https://payhip.com/b/9hEAw";
         const FREE_SAMPLE_URL = "https://payhip.com/b/EPIeH";
         const CURSOR_SHIPPING_KIT_URL = "https://payhip.com/b/pUTeg";
-        const CNC_TOOLKIT_URL = "https://payhip.com/b/yUsnc";
         // Accounts (Sign In, My Account, orders/quotes history) used the Railway shop API, which is gone.
         // Off until there's a sign-in service; quotes don't need an account. Set true to bring them back.
         const ACCOUNTS_ENABLED = false;
@@ -1255,7 +1252,6 @@
                                     <p className="landing-subhead">The playbook I run my own shop and AI crew on: one Foreman agent, specialist roles, local models with a second check, CAD over MCP, and a PR-only way to ship with Grok Build (formerly Cursor). Docs and templates you set up on your own machines. Nothing ships without your yes.</p>
                                     <div className="landing-cta">
                                         <a className="nav-button primary brutal-cta" href={FREE_SAMPLE_URL} target="_blank" rel="noopener" style={{padding:'14px 28px',fontSize:'1.05rem',textDecoration:'none',display:'inline-flex',alignItems:'center'}} onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(FREE_SAMPLE_URL,'_blank'));}}>Get the free sample</a>
-                                        <a className="nav-button" href={MASTER_PLAYBOOK_CHECKOUT_URL} target="_blank" rel="noopener" style={{padding:'12px 24px',fontSize:'1rem',textDecoration:'none',display:'inline-flex',alignItems:'center'}} onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(MASTER_PLAYBOOK_CHECKOUT_URL,'_blank'));}}>Master Playbook, $79</a>
                                         <button className="nav-button" onClick={() => setPage('contact')} style={{padding:'12px 24px',fontSize:'1rem'}}>Metal parts? Get a quote</button>
                                     </div>
                                     <p className="automation-hint" role="note">Free sample: Chapter 01 (Architecture and Guardrails), Chapter 12 (Building and Shipping with Grok Build), and starter templates. Instant download from Payhip. No income claims, no hosted crew.</p>
@@ -1265,31 +1261,6 @@
                                 </div>
                                 <div className="landing-section-title scroll-reveal glow-visible">Digital products</div>
                                 <div className="home-products scroll-reveal glow-visible">
-                                    <div className="home-product-card">
-                                        <h3>Master Playbook</h3>
-                                        <p className="price">$79 one-time</p>
-                                        <ul>
-                                            <li>Outline plus 12 Markdown chapters</li>
-                                            <li>11 specialist agent profile templates</li>
-                                            <li>7 scheduled routine prompt templates</li>
-                                            <li>Local router, backup, shop, CFO, and CAD-over-MCP templates</li>
-                                            <li>PR-only shipping workflow for Grok Build</li>
-                                        </ul>
-                                        <a href={MASTER_PLAYBOOK_CHECKOUT_URL} className="card-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(MASTER_PLAYBOOK_CHECKOUT_URL,'_blank'));}}>Get the Master Playbook, $79</a>
-                                        {' '}<a href="/playbooks/" style={{color:'#4d9fff',fontSize:'0.9rem'}}>Details</a>
-                                    </div>
-                                    <div className="home-product-card">
-                                        <h3>Forge Lens Playbook</h3>
-                                        <p className="price">$29 one-time</p>
-                                        <ul>
-                                            <li>Set up one read-only Web3 agent on your own machine</li>
-                                            <li>Roles, prompts, and wiring you can inspect</li>
-                                            <li>Hard-coded refusal to move funds</li>
-                                            <li>Built on ElizaOS</li>
-                                        </ul>
-                                        <a href={PLAYBOOK_CHECKOUT_URL} className="card-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(PLAYBOOK_CHECKOUT_URL,'_blank'));}}>Buy the Forge Lens Playbook, $29</a>
-                                        {' '}<a href="/forge-lens/" style={{color:'#4d9fff',fontSize:'0.9rem'}}>Details</a>
-                                    </div>
                                     <div className="home-product-card">
                                         <h3>Agent Shipping Kit</h3>
                                         <p className="price">$9 one-time</p>
@@ -1301,17 +1272,6 @@
                                         </ul>
                                         <a href={CURSOR_SHIPPING_KIT_URL} className="card-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(CURSOR_SHIPPING_KIT_URL,'_blank'));}}>Buy the Agent Shipping Kit, $9</a>
                                         {' '}<a href="/playbooks/#cursor-shipping-kit" style={{color:'#4d9fff',fontSize:'0.9rem'}}>Details</a>
-                                    </div>
-                                    <div className="home-product-card">
-                                        <h3>Small-Shop CNC Toolkit</h3>
-                                        <p className="price">$19 one-time</p>
-                                        <ul>
-                                            <li>G-code preflight check and stutter finder for Windows control PCs</li>
-                                            <li>Standard G-code; tested on CutControl (Langmuir MR-1)</li>
-                                            <li>The tools only read files and write logs. They do not control the machine.</li>
-                                        </ul>
-                                        <a href={CNC_TOOLKIT_URL} className="card-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(CNC_TOOLKIT_URL,'_blank'));}}>Buy the Small-Shop CNC Toolkit, $19</a>
-                                        {' '}<a href="/playbooks/#cnc-toolkit" style={{color:'#4d9fff',fontSize:'0.9rem'}}>Details</a>
                                     </div>
                                 </div>
                                 {/* GroundChiFlow is separate from the metal and AI products: own labeled row. */}
@@ -1346,7 +1306,7 @@
                             <>
                                 <div className="products-hero scroll-reveal glow-visible">
                                     <h2 className="typography-pulse-trigger">Agent Forge: <span className="highlight">in development</span></h2>
-                                    <p>Agent Forge packages are not for sale, and there is no checkout for them, until the shipped product matches what we describe. The playbooks and kits below are available now on Payhip. <a href="/agent-forge/" style={{color:'#4d9fff'}}>Read the Agent Forge status page</a>.</p>
+                                    <p>Agent Forge packages are not for sale, and there is no checkout for them, until the shipped product matches what we describe. The free sample and the Agent Shipping Kit below are available now on Payhip. <a href="/agent-forge/" style={{color:'#4d9fff'}}>Read the Agent Forge status page</a>.</p>
                                     <div className="crew-badge">
                                         <span>FORGE Commander</span>
                                         <span>ARIA Monitor</span>
@@ -1362,18 +1322,10 @@
                                     <p>This package is intended to reduce repetitive setup and operations work. Final outcomes depend on implementation quality, business process fit, and ongoing use.</p>
                                 </div>
                                 <div className="playbook-wide scroll-reveal glow-visible">
-                                    <h3 className="typography-pulse-trigger">Forge Lens Playbook</h3>
-                                    <p className="playbook-lede">A self-serve setup kit for one <strong style={{color:'#e8e8ec'}}>read-only Web3 agent</strong> on your own machine. Docs and templates only. Not a trading bot, and not a hosted crew. <strong style={{color:'#e8e8ec'}}>$29</strong> one-time, checkout on Payhip. <a href="/forge-lens/" style={{color:'#4d9fff'}}>Read the Forge Lens page</a>.</p>
-                                    <div className="playbook-actions">
-                                        <a href={PLAYBOOK_CHECKOUT_URL} className="playbook-cta brutal-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(PLAYBOOK_CHECKOUT_URL,'_blank'));}}>Buy the Forge Lens Playbook, $29</a>
-                                    </div>
-                                </div>
-                                <div className="playbook-wide scroll-reveal glow-visible">
                                     <h3 className="typography-pulse-trigger">Master Playbook</h3>
-                                    <p className="playbook-lede">A docs-and-templates kit for a local-first multi-agent setup: one Foreman, specialist roles, weekday routines, a local model router with a verify loop, a dashboard, backups, CAD over MCP, shop fulfillment, finance agents, and a PR-only way to build and ship with Grok Build (formerly Cursor). You bring the machines and the tools. It is not a hosted crew and not a one-click install. The full kit is <strong style={{color:'#e8e8ec'}}>$79</strong>. Sellable CAD in the kit is FreeCAD, or another commercially cleared tool. <a href="/playbooks/" style={{color:'#4d9fff'}}>Read the Playbooks page</a>.</p>
+                                    <p className="playbook-lede">A docs-and-templates kit for a local-first multi-agent setup: one Foreman, specialist roles, weekday routines, a local model router with a verify loop, a dashboard, backups, CAD over MCP, shop fulfillment, finance agents, and a PR-only way to build and ship with Grok Build (formerly Cursor). You bring the machines and the tools. It is not a hosted crew and not a one-click install. The full kit is not for sale right now; the free sample is still available. Sellable CAD in the kit is FreeCAD, or another commercially cleared tool. <a href="/playbooks/" style={{color:'#4d9fff'}}>Read the Playbooks page</a>.</p>
                                     <div className="playbook-actions">
                                         <a href={FREE_SAMPLE_URL} className="playbook-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(FREE_SAMPLE_URL,'_blank'));}}>Get the free sample</a>
-                                        <a href={MASTER_PLAYBOOK_CHECKOUT_URL} className="playbook-cta outline" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(MASTER_PLAYBOOK_CHECKOUT_URL,'_blank'));}}>Get the Master Playbook, $79</a>
                                     </div>
                                 </div>
                                 <div className="playbook-wide scroll-reveal glow-visible">
@@ -1381,13 +1333,6 @@
                                     <p className="playbook-lede">Handoff cards, AGENTS.md, and PR rules that keep AI agents off main. Docs and templates only. The full kit is <strong style={{color:'#e8e8ec'}}>$9</strong> one-time, checkout on Payhip. Companion to Chapter 12 of the Master Playbook. <a href="/playbooks/#cursor-shipping-kit" style={{color:'#4d9fff'}}>Read the Playbooks page</a>.</p>
                                     <div className="playbook-actions">
                                         <a href={CURSOR_SHIPPING_KIT_URL} className="playbook-cta brutal-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(CURSOR_SHIPPING_KIT_URL,'_blank'));}}>Buy the Agent Shipping Kit, $9</a>
-                                    </div>
-                                </div>
-                                <div className="playbook-wide scroll-reveal glow-visible">
-                                    <h3 className="typography-pulse-trigger">Small-Shop CNC Toolkit</h3>
-                                    <p className="playbook-lede">A G-code preflight check and stutter finder for Windows control PCs. Standard G-code; tested on CutControl (Langmuir MR-1). The tools only read files and write logs. They do not control the machine. <strong style={{color:'#e8e8ec'}}>$19</strong> one-time, checkout on Payhip. <a href="/playbooks/#cnc-toolkit" style={{color:'#4d9fff'}}>Read the Playbooks page</a>.</p>
-                                    <div className="playbook-actions">
-                                        <a href={CNC_TOOLKIT_URL} className="playbook-cta brutal-cta" target="_blank" rel="noopener" onClick={(e)=>{e.preventDefault();particleBurst(e,()=>window.open(CNC_TOOLKIT_URL,'_blank'));}}>Buy the Small-Shop CNC Toolkit, $19</a>
                                     </div>
                                 </div>
                                 <div className="value-callout scroll-reveal glow-visible">
@@ -1410,7 +1355,7 @@
                                     Questions? <a href="mailto:chrishowell@howell-forge.com" style={{color:'#4d9fff'}}>chrishowell@howell-forge.com</a>
                                 </div>
                                 <div className="stripe-callout scroll-reveal glow-visible">
-                                    <p>Agent Forge checkout is paused. The Forge Lens Playbook checks out on Payhip. Get the <a href="https://payhip.com/b/9hEAw" target="_blank" rel="noopener" style={{color:'#4d9fff'}}>Master Playbook, $79</a> or the <a href="https://payhip.com/b/EPIeH" target="_blank" rel="noopener" style={{color:'#4d9fff'}}>free sample</a>.</p>
+                                    <p>Agent Forge checkout is paused. The Master Playbook is not for sale right now. You can still get the <a href="https://payhip.com/b/EPIeH" target="_blank" rel="noopener" style={{color:'#4d9fff'}}>free sample</a>.</p>
                                 </div>
                             </>
                         )}
